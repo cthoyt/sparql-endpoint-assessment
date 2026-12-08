@@ -9,6 +9,7 @@
 # ]
 # ///
 
+import itertools as itt
 from pathlib import Path
 
 import click
@@ -43,16 +44,17 @@ FIXES = {
     "KGR17": "https://database.factgrid.de/sparql",  # address was for front-end
     "KGR26": "https://lod.b3kat.de/sparql",  # address was for frontend
     "KGR29": "https://query.portal.mardi4nfdi.de/sparql",  # address was for frontend
-    "KGR52": "https://query.semantic-kompakkt.de",  # address was for frontend
-    "KGR73": "https://query.semantic-kompakkt.de",  # address was for frontend
+    "KGR52": "https://query.semantic-kompakkt.de/sparql",  # address was for frontend
+    "KGR73": "https://query.semantic-kompakkt.de/sparql",  # address was for frontend
     "KGR78": "https://kg.nfdi4bioimage.de/rdf/N4BIKG/query",
     "KGR39": "https://graph.nfdi4objects.net/api/sparql",  # address was for frontend
     "KGR70": "https://query.wikidata.org/sparql",  # address was for frontend
-    "KGR41": "https://nomisma.org/sparql", # remove trailing slash, needs longer timeout
+    "KGR41": "https://nomisma.org/sparql",  # remove trailing slash, needs longer timeout
+    "KGR35": "https://nfdi.fiz-karlsruhe.de/matwerk/query",
 }
 SKIPS = {
-    "KGR84": "same as KGR17",
-    "KGR73": "same as KGR52",
+    # "KGR84": "same as KGR17",
+    # "KGR73": "same as KGR52",
     "KGR32": "no - either down or not publicly accessible",
     "KGR2": "no - either down or not publicly accessible",
 }
@@ -67,7 +69,20 @@ def get_bindings(endpoint, sparql):
     )
     return res.json()["results"]["bindings"]
 
+
 # TODO add missing from https://nfdi-de.github.io/section-metadata-wg-onto/objective/C/
+MISSING_FROM_KGI = [
+    ("x:1", "GESIS KG", "https://data.gesis.org/gesiskg/sparql"),
+    ("x:2", "DALIA", "https://search.dalia.education/sparql"),
+    (
+        "x:3",
+        "Platform MaterialDigital - PMD KG",
+        "https://pmdkg.ise.fiz-karlsruhe.de/sparql",
+    ),
+    ("x:4", "NFDI4DataScience", "https://nfdi.fiz-karlsruhe.de/4ds/sparql"),
+    ("x:5", "NFDI4Ing", "https://ingest.nfdi4ing.de/api/v1/sparql"),
+]
+
 
 def get_kgi_df(*, refresh: bool = False) -> pd.DataFrame:
     if REGISTRY_PATH.is_file() and not refresh:
@@ -91,9 +106,10 @@ def get_kgi_df(*, refresh: bool = False) -> pd.DataFrame:
 
 def main(*, refresh: bool = False) -> None:
     summary_rows = []
-    for curie, title, endpoint in get_kgi_df(refresh=refresh).values:
+    for curie, title, endpoint in itt.chain(
+        get_kgi_df(refresh=refresh).values, MISSING_FROM_KGI
+    ):
         reference = Reference.from_curie(curie)
-
         if reference.identifier in SKIPS:
             summary_rows.append(
                 (
@@ -163,7 +179,9 @@ def main(*, refresh: bool = False) -> None:
     df["virtuoso"] = df["virtuoso"].astype("boolean")
     df["# SHACL"] = df["# SHACL"].astype("Int64")
     df.to_csv(RESULTS_PATH, sep="\t", index=False)
-    df['curie'] = df['curie'].map(lambda s: f"[{s}](https://semantic.farm/{s})")
+    df["curie"] = df["curie"].map(
+        lambda s: f"[{s}](https://semantic.farm/{s})" if s.startswith(PREFIX) else s
+    )
     table_markdown = df.to_markdown(tablefmt="github", index=False)
     total: int = len(df)
     failures: int = df["queryable"].str.startswith("no").sum()
