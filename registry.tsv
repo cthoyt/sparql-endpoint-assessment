@@ -1,0 +1,30 @@
+curie	name	endpoint
+nfdi.kgi:KGR2	Aktienführer Knowledge Graph	https://query.akf.kgi.uni-mannheim.de
+nfdi.kgi:KGR15	dblp computer science bibliography	https://sparql.dblp.org
+nfdi.kgi:KGR17	FactGRID	https://database.factgrid.de/query
+nfdi.kgi:KGR24	Linked Stage Graph	https://slod.fiz-karlsruhe.de/sparql
+nfdi.kgi:KGR26	LinkedOpenData-Service des B3Kat	https://lod.b3kat.de/doc/sparql-endpoint
+nfdi.kgi:KGR29	MaRDI portal	https://query.portal.mardi4nfdi.de
+nfdi.kgi:KGR32	MaschinenBauIndustrie KG	https://query.mbi.kgi.uni-mannheim.de
+nfdi.kgi:KGR35	Matwerk	https://sparql-nfdi-matwerk-02.web.vulcanus.otc.coscine.dev/sparql
+nfdi.kgi:KGR37	NFDI4Earth Knowledge Graph	https://sparql.knowledgehub.nfdi4earth.de/#/dataset/knowledge-graph/query
+nfdi.kgi:KGR39	NFDI4Objects Knowledge Graph	https://graph.nfdi4objects.net/sparql
+nfdi.kgi:KGR5	ClaimsKG	https://data.gesis.org/claimskg/sparql
+nfdi.kgi:KGR41	Nomisma	https://nomisma.org/sparql/
+nfdi.kgi:KGR44	Open Research Knowledge Graph	https://orkg.org/triplestore; https://orkg.org/sparql
+nfdi.kgi:KGR49	Question Features Sample	https://data.gesis.org/questionfeaturessample/sparql
+nfdi.kgi:KGR52	Semantic Kompakkt	https://query.semantic-kompakkt.de
+nfdi.kgi:KGR55	SoftwareKG	https://data.gesis.org/softwarekg/sparql
+nfdi.kgi:KGR58	SoMeSci	https://data.gesis.org/somesci/sparql
+nfdi.kgi:KGR61	The official portal for European data	https://data.europa.eu/sparql
+nfdi.kgi:KGR63	TweetsCov19	https://data.gesis.org/tweetscov19/sparql
+nfdi.kgi:KGR66	TweetsKB	https://data.gesis.org/tweetskb/sparql
+nfdi.kgi:KGR70	Wikidata	https://query.wikidata.org
+nfdi.kgi:KGR8	Culture Knowledge Graph	https://nfdi4culture.de/sparql
+nfdi.kgi:KGR73	Semantic Kompakkt	https://query.semantic-kompakkt.de/
+nfdi.kgi:KGR75	Materials Science and Engineering Knowledge Graph	https://nfdi.fiz-karlsruhe.de/matwerk/sparql
+nfdi.kgi:KGR78	NFDI4BIOIMAGE KG	https://kg.nfdi4bioimage.de/N4BIKG/sparql
+nfdi.kgi:KGR81	GESIS KG	https://data.gesis.org/gesiskg/sparql
+nfdi.kgi:KGR84	FactGrid	https://database.factgrid.de/query/
+nfdi.kgi:KGR86	RADAR	https://www.radar-service.eu/sparql
+nfdi.kgi:KGR10	Das Datenportal für Deutschland	https://www.govdata.de/web/guest/sparql-assistent
