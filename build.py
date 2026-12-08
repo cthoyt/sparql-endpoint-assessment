@@ -39,17 +39,21 @@ FIXES = {
     "KGR10": "https://www.govdata.de/sparql",  # address was for user-facing frontend
     "KGR15": "https://sparql.dblp.org/sparql",  # missing /sparql
     "KGR44": "https://orkg.org/triplestore",  # broken entry, has two parts in it...
+    "KGR84": "https://database.factgrid.de/sparql",  # address was for front-end
     "KGR17": "https://database.factgrid.de/sparql",  # address was for front-end
     "KGR26": "https://lod.b3kat.de/sparql",  # address was for frontend
     "KGR29": "https://query.portal.mardi4nfdi.de/sparql",  # address was for frontend
     "KGR52": "https://query.semantic-kompakkt.de",  # address was for frontend
+    "KGR73": "https://query.semantic-kompakkt.de",  # address was for frontend
     "KGR78": "https://kg.nfdi4bioimage.de/rdf/N4BIKG/query",
     "KGR39": "https://graph.nfdi4objects.net/api/sparql",  # address was for frontend
-    "KGR70": "https://query.wikidata.org/sparql", # address was for frontend
+    "KGR70": "https://query.wikidata.org/sparql",  # address was for frontend
+    "KGR41": "https://nomisma.org/sparql", # remove trailing slash, needs longer timeout
 }
 SKIPS = {
     "KGR84": "same as KGR17",
     "KGR73": "same as KGR52",
+    "KGR32": "no - either down or not publicly accessible",
     "KGR2": "no - either down or not publicly accessible",
 }
 
@@ -59,10 +63,11 @@ def get_bindings(endpoint, sparql):
         endpoint,
         data={"query": sparql},
         headers={"Accept": "application/sparql-results+json"},
-        timeout=5,
+        timeout=15,
     )
     return res.json()["results"]["bindings"]
 
+# TODO add missing from https://nfdi-de.github.io/section-metadata-wg-onto/objective/C/
 
 def get_kgi_df(*, refresh: bool = False) -> pd.DataFrame:
     if REGISTRY_PATH.is_file() and not refresh:
@@ -165,7 +170,7 @@ def main(*, refresh: bool = False) -> None:
     click.echo("")
 
     readme_contents = f"""\
-# NFDI Knowledge Graph Dashboard
+# SPARQL Endpoint Assessment
 
 See also <https://kgi-monitor.portal.mardi4nfdi.de/endpoints>.
 
