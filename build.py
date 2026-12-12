@@ -50,7 +50,7 @@ FIXES = {
     "KGR39": "https://graph.nfdi4objects.net/api/sparql",  # address was for frontend
     "KGR70": "https://query.wikidata.org/sparql",  # address was for frontend
     "KGR41": "https://nomisma.org/sparql",  # remove trailing slash, needs longer timeout
-    "KGR35": "https://nfdi.fiz-karlsruhe.de/matwerk/query",
+    "KGR35": "https://nfdi.fiz-karlsruhe.de/matwerk/sparql",
 }
 SKIPS = {
     # "KGR84": "same as KGR17",
@@ -72,7 +72,6 @@ def get_bindings(endpoint, sparql):
 
 # TODO add missing from https://nfdi-de.github.io/section-metadata-wg-onto/objective/C/
 MISSING_FROM_KGI = [
-    ("x:1", "GESIS KG", "https://data.gesis.org/gesiskg/sparql"),
     ("x:2", "DALIA", "https://search.dalia.education/sparql"),
     (
         "x:3",
